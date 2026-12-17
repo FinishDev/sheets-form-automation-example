@@ -172,4 +172,4 @@ Checked in a real account before delivery.
 | 6 | No duplicate reminder the same day | Run it again right after #5 | ✅ "Nothing to remind", 0 e-mails |
 | 7 | Failure alert | Menu > Test failure alert | ✅ Red log row, `[자동화 실패]` e-mail received, dialog shown |
 | 8 | Invalid address | Break an address in the ledger, then resend | ✅ Nothing sent, logged as FAILED with the reason |
-| 9 | Scheduled trigger | Run log the next morning | [to verify] |
+| 9 | Scheduled trigger | Set the reminder hour to 19 temporarily, run Setup, check the run log, set it back to 8 | ✅ Ran at 19:07 as a "Scheduled" row (within the hour). Reinstalled at 8 |
