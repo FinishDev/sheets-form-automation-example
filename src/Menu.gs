@@ -10,5 +10,6 @@ function onOpen() {
     .addSeparator()
     .addItem('처음 설정 (트리거 설치) Setup', 'setup')
     .addItem('실패 알림 시험 Test failure alert', 'testFailureAlert')
+    .addItem('예시 데이터로 초기화 Reset to sample data', 'resetToSample')
     .addToUi();
 }

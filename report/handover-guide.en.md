@@ -8,7 +8,7 @@
 |---|---|
 | Workflow | Google Form booking request → row in a Sheets ledger → automatic reply to the applicant → reminders when the date is near |
 | Tools | Google Sheets, Google Forms, Apps Script (no extra cost) |
-| Automations | 1 form-submit trigger, 1 daily scheduled trigger, 1 on-sheet button, 4 menu items |
+| Automations | 1 form-submit trigger, 1 daily scheduled trigger, 1 on-sheet button, 5 menu items |
 | Always included | Run log sheet, failure e-mail to the manager |
 | Delivered | 2026-12-19 |
 | Built by | finishdev (backend developer, 6 years) |
@@ -45,6 +45,7 @@ At 5 requests a day, 3 minutes each for copying and replying, plus 5 minutes of 
 | Menu > Run reminder now | When pressed | Runs the reminder now (skips requests already reminded today) | Menu |
 | Menu > Setup | Once at the start, and after changing the reminder hour | Creates the sheets and form if missing, reinstalls the 2 triggers | Menu |
 | Menu > Test failure alert | When pressed | Throws a deliberate error so you can see the failure e-mail arrive | Menu |
+| Menu > Reset to sample data | When pressed (asks to confirm) | Clears the ledger, run log and form responses and restores 2 example rows. Use it after trying things out | — |
 
 **What you can change in the Settings sheet** (no code changes needed)
 
@@ -164,11 +165,11 @@ Checked in a real account before delivery.
 | # | Check | How | Result |
 |---|---|---|---|
 | 1 | Unit tests | `npm test` (date math, reminder rules, IDs, e-mail checks: 7 tests) | ✅ 7 passed |
-| 2 | Setup | Menu > Setup on an empty sheet | [to verify] |
-| 3 | Form submit → ledger + reply | Submit the form | [to verify] |
-| 4 | Resend button | Select a row, press the button | [to verify] |
-| 5 | Due-date reminder | A request dated tomorrow, then Menu > Run reminder now | [to verify] |
-| 6 | No duplicate reminder the same day | Run it again right after #5 | [to verify] |
-| 7 | Failure alert | Menu > Test failure alert | [to verify] |
-| 8 | Invalid address | Break an address in the ledger, then resend | [to verify] |
+| 2 | Setup | Menu > Setup on an empty sheet, then twice more | ✅ 4 sheets, form, 2 triggers and the button created. Re-running adds no duplicate sheets or buttons and keeps exactly 2 triggers |
+| 3 | Form submit → ledger + reply | Submit the form | ✅ R-0001 in the ledger, reply received, 2.6 s |
+| 4 | Resend button | Select a row, press the button | ✅ Reply re-sent, "Reply sent" time updated |
+| 5 | Due-date reminder | A request dated tomorrow, then Menu > Run reminder now | ✅ 1 manager e-mail and 1 day-before note to the applicant received |
+| 6 | No duplicate reminder the same day | Run it again right after #5 | ✅ "Nothing to remind", 0 e-mails |
+| 7 | Failure alert | Menu > Test failure alert | ✅ Red log row, `[자동화 실패]` e-mail received, dialog shown |
+| 8 | Invalid address | Break an address in the ledger, then resend | ✅ Nothing sent, logged as FAILED with the reason |
 | 9 | Scheduled trigger | Run log the next morning | [to verify] |

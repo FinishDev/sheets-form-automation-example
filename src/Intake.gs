@@ -46,6 +46,9 @@ function appendRequest_(answers, submittedAt) {
   var sh = sheet_(SHEET.ledger);
   sh.appendRow(LEDGER_COLUMNS.map(function (col) { return req[col.key]; }));
   req.row = sh.getLastRow();
+  // appendRow는 날짜 칸 서식을 지역 기본값으로 덮어써서 다시 맞춘다
+  sh.getRange(req.row, ledgerCol_('submittedAt')).setNumberFormat('yyyy-mm-dd hh:mm');
+  sh.getRange(req.row, ledgerCol_('date')).setNumberFormat('yyyy-mm-dd');
   return req;
 }
 
@@ -94,7 +97,6 @@ function resendSelected() {
       done.push(req.id + ' ' + sendReply_(req));
     });
     if (done.length === 0) throw new Error('선택한 행에 접수 건이 없습니다.');
-    toast_(done.join(', '));
     return { count: done.length, message: done.join(', ') };
   });
 }

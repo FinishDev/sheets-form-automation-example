@@ -41,8 +41,9 @@ function runJob_(job, runBy, work) {
   }
   appendLog_([started, job, runBy, result, count, (new Date() - started) / 1000, quota, message]);
 
-  if (failure && (runBy === RUN_BY.button || runBy === RUN_BY.menu)) {
-    showAlert_('실패: ' + job, message + '\n\n실행 로그 시트와 담당자 메일을 확인하세요.');
+  if (runBy === RUN_BY.button || runBy === RUN_BY.menu) {
+    if (failure) showAlert_('실패: ' + job, message + '\n\n실행 로그 시트와 담당자 메일을 확인하세요.');
+    else toast_(job + ': ' + (message || '완료'));
   }
   return !failure;
 }
@@ -51,6 +52,7 @@ function appendLog_(row) {
   try {
     var sh = sheet_(SHEET.log);
     sh.appendRow(row);
+    sh.getRange(sh.getLastRow(), 1).setNumberFormat('yyyy-mm-dd hh:mm:ss');
     var trim = rowsToTrim(sh.getLastRow() - 1, LOG_MAX_ROWS);
     if (trim > 0) sh.deleteRows(2, trim);
   } catch (err) {
