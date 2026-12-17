@@ -17,7 +17,7 @@ E-mails that actually arrived in the test account (replies, reminders, day-befor
 
 ![Inbox of the test account](docs/inbox.png)
 
-**Try it:** [Make a copy of the sheet](COPY_LINK) (the form is copied with it), then **Automation menu > Setup**.
+**Try it:** [Make a copy of the sheet](https://docs.google.com/spreadsheets/d/1LEt-dGjHRPVsO8MREok6q0LKusQxLmVGNnM1M83lfNU/copy) (the form is copied with it), then **Automation menu > Setup**.
 
 | Path | What's inside |
 |---|---|
@@ -69,7 +69,7 @@ Standard: 2–3 automations, schedules, Gmail/Forms integration and failure e-ma
 
 시연 GIF는 신청자 주소를 example.com으로 넣어 회신 발송을 일부러 건너뜁니다(로그에 "예시 주소라 회신 생략"). 실제 계정에서 받은 메일은 [받은편지함 캡처](docs/inbox.png)에 있습니다.
 
-**직접 써 보기:** [시트 사본 만들기](COPY_LINK) (폼도 함께 복사됩니다) → **자동화 메뉴 > 처음 설정**
+**직접 써 보기:** [시트 사본 만들기](https://docs.google.com/spreadsheets/d/1LEt-dGjHRPVsO8MREok6q0LKusQxLmVGNnM1M83lfNU/copy) (폼도 함께 복사됩니다) → **자동화 메뉴 > 처음 설정**
 
 | 경로 | 내용 |
 |---|---|
