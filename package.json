@@ -1,0 +1,12 @@
+{
+  "name": "sheets-form-automation-example",
+  "private": true,
+  "description": "Google Form -> Sheets ledger -> auto reply, due-date reminders, run log and failure alerts (Apps Script).",
+  "scripts": {
+    "test": "node --test tests/",
+    "report:pdf": "node report/tools/build-pdf.mjs"
+  },
+  "devDependencies": {
+    "marked": "^15.0.0"
+  }
+}

@@ -1,0 +1,5 @@
+node_modules
+report/*.html
+# clasp 로그인 정보와 실제 스크립트 ID는 올리지 않는다
+.clasp.json
+.clasprc.json
