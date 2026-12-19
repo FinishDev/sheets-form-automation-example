@@ -55,7 +55,7 @@ I'm a backend developer (6 years, Java/Spring). Basic package: one button or tri
 Standard: 2–3 automations, schedules, Gmail/Forms integration and failure e-mails — like this example.
 
 - Kmong (Korean): coming soon
-- Fiverr (English): coming soon
+- Fiverr (English): [Google Sheets automation](https://www.fiverr.com/finishdev/automate-google-sheets-with-apps-script-gmail-and-forms)
 
 ---
 
