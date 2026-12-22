@@ -54,7 +54,7 @@ Rebuild the guide PDFs (needs Edge or Chrome): `npm install`, then `npm run repo
 I'm a backend developer (6 years, Java/Spring). Basic package: one button or trigger plus a run log.
 Standard: 2–3 automations, schedules, Gmail/Forms integration and failure e-mails — like this example.
 
-- Kmong (Korean): coming soon
+- Kmong (Korean): [구글시트 반복 업무 자동화와 실패 알림 설정](https://kmong.com/gig/947991)
 - Fiverr (English): [Google Sheets automation](https://www.fiverr.com/finishdev/automate-google-sheets-with-apps-script-gmail-and-forms)
 
 ---
