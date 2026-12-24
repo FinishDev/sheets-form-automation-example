@@ -94,11 +94,18 @@ function styleHeader_(sh, width) {
   sh.setFrozenRows(1);
 }
 
-/** 연결된 폼이 있으면 그것을, 없으면 새로 만들어 이 시트에 연결한다. "사본 만들기"를 하면 폼도 함께 복사된다. */
+/**
+ * 연결된 폼이 있으면 그것을, 없으면 새로 만들어 이 시트에 연결한다.
+ * 원본과 같은 계정에서 사본을 만들면 폼도 함께 복사되지만, 다른 계정에서는 복사되지 않아 여기서 만든다.
+ */
 function ensureForm_() {
   var ss = ss_();
   var url = ss.getFormUrl();
-  if (url) return FormApp.openByUrl(url);
+  if (url) {
+    var linkedForm = FormApp.openByUrl(url);
+    if (ss.getSheetByName(SHEET.raw)) nameRawSheet_(linkedForm); // 끊긴 탭이 남았을 때만. 사용자가 바꾼 탭 이름은 그대로 둔다
+    return linkedForm;
+  }
 
   var s = readSettings_();
   var form = FormApp.create(s.businessName + ' 예약·신청 Booking request');
@@ -113,10 +120,30 @@ function ensureForm_() {
   form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
 
   SpreadsheetApp.flush();
-  ss.getSheets().forEach(function (sh) {
-    if (sh.getFormUrl() && sh.getName() !== SHEET.raw) sh.setName(SHEET.raw);
-  });
+  nameRawSheet_(form);
   return form;
+}
+
+/**
+ * 이 폼의 응답이 쌓이는 탭의 이름을 SHEET.raw로 맞춘다. 다른 폼이 연결된 탭은 건드리지 않는다.
+ * 다른 계정에서 만든 사본에는 폼 연결이 끊긴 같은 이름의 탭이 남아 있다. 제목 줄뿐이면 지우고, 응답이 있으면 이름을 바꿔 남긴다.
+ */
+function nameRawSheet_(form) {
+  var ss = ss_();
+  var linked = ss.getSheets().filter(function (sh) {
+    if (!sh.getFormUrl()) return false;
+    try { return FormApp.openByUrl(sh.getFormUrl()).getId() === form.getId(); } catch (err) { return false; }
+  })[0];
+  var old = ss.getSheetByName(SHEET.raw);
+  if (!linked || (old && old.getFormUrl())) return;
+  if (old && old.getLastRow() <= 1) {
+    ss.deleteSheet(old);
+  } else if (old) {
+    var n = 1;
+    while (ss.getSheetByName(SHEET.raw + ' (이전 ' + n + ')')) n++;
+    old.setName(SHEET.raw + ' (이전 ' + n + ')');
+  }
+  linked.setName(SHEET.raw);
 }
 
 /** 이 프로젝트의 트리거를 모두 지우고 2개를 다시 만든다. */
