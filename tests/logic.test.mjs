@@ -59,6 +59,16 @@ test("이메일: 형식 검사와 예시 주소 거르기", () => {
   assert.equal(L.isExampleAddress("kim@gmail.com"), false);
 });
 
+test("asText: 시트가 바꿀 수 있는 글에만 글자 표시를 붙임", () => {
+  assert.equal(L.asText("01012345678"), "'01012345678");
+  assert.equal(L.asText("=1+1"), "'=1+1");
+  assert.equal(L.asText("hong@studio.test"), "hong@studio.test");
+  assert.equal(L.asText("=A1&hong@studio.test"), "'=A1&hong@studio.test");
+  assert.equal(L.asText(""), "");
+  const day = new Date(2026, 11, 25);
+  assert.equal(L.asText(day), day);
+});
+
 test("errorMessage·rowsToTrim", () => {
   assert.equal(L.errorMessage(new Error("x")), "x");
   assert.equal(L.errorMessage("plain"), "plain");

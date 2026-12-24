@@ -64,9 +64,8 @@ function tidySheets_() {
     var sh = ss.getSheetByName(name);
     if (sh) { ss.setActiveSheet(sh); ss.moveActiveSheet(i + 1); }
   });
-  var known = [SHEET.ledger, SHEET.log, SHEET.settings, SHEET.raw];
   ss.getSheets().forEach(function (sh) {
-    if (known.indexOf(sh.getName()) === -1 && sh.getLastRow() === 0 && !sh.getFormUrl() && ss.getSheets().length > 1) {
+    if (/^(시트|Sheet) ?1$/.test(sh.getName()) && sh.getLastRow() === 0 && !sh.getFormUrl() && ss.getSheets().length > 1) {
       ss.deleteSheet(sh);
     }
   });

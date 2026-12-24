@@ -17,6 +17,7 @@ function onRequestSubmitted(e) {
     var req;
     try {
       req = appendRequest_(answers, e.response.getTimestamp());
+      SpreadsheetApp.flush(); // 잠금을 풀기 전에 시트에 반영해야 다음 접수가 이 번호를 본다
     } finally {
       lock.releaseLock();
     }
@@ -44,7 +45,8 @@ function appendRequest_(answers, submittedAt) {
     memo: ''
   };
   var sh = sheet_(SHEET.ledger);
-  sh.appendRow(LEDGER_COLUMNS.map(function (col) { return req[col.key]; }));
+  // 신청자가 쓴 글은 글자로 저장한다. 그대로 넣으면 전화번호 앞 0이 빠지고 =로 시작하는 글이 수식으로 실행된다
+  sh.appendRow(LEDGER_COLUMNS.map(function (col) { return FIELD[col.key] ? asText(req[col.key]) : req[col.key]; }));
   req.row = sh.getLastRow();
   // appendRow는 날짜 칸 서식을 지역 기본값으로 덮어써서 다시 맞춘다
   sh.getRange(req.row, ledgerCol_('submittedAt')).setNumberFormat('yyyy-mm-dd hh:mm');

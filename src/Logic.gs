@@ -73,6 +73,13 @@ function nextRequestId(existingIds) {
   return makeRequestId(max + 1);
 }
 
+/** 시트가 숫자나 수식으로 바꾸지 않게 앞에 '를 붙인다(셀에는 보이지 않는다). 날짜와 빈 값은 그대로.
+ * 보통의 이메일 주소에도 붙이지 않는다. 시트가 바꾸지 않는 값이고, 서식에 따라 '가 남으면 메일이 반송된다. */
+function asText(value) {
+  if (typeof value !== 'string' || value === '') return value;
+  return isValidEmail(value) && !/^[=+\-@']/.test(value) ? value : "'" + value;
+}
+
 /** 이메일 형식 검사 (폼에서도 검사하지만 손으로 넣은 행 대비). */
 function isValidEmail(address) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(address || '').trim());
@@ -100,6 +107,6 @@ if (typeof module !== 'undefined') {
   module.exports = {
     OPEN_STATUSES: OPEN_STATUSES, parseYmd: parseYmd, formatYmd: formatYmd, daysBetween: daysBetween,
     isDue: isDue, fillTemplate: fillTemplate, makeRequestId: makeRequestId, nextRequestId: nextRequestId,
-    isValidEmail: isValidEmail, isExampleAddress: isExampleAddress, errorMessage: errorMessage, rowsToTrim: rowsToTrim
+    asText: asText, isValidEmail: isValidEmail, isExampleAddress: isExampleAddress, errorMessage: errorMessage, rowsToTrim: rowsToTrim
   };
 }

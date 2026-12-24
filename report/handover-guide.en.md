@@ -130,7 +130,7 @@ The run log's **Mail quota left** column shows what is left for the day.
 ### One-time steps for you
 
 1. **File > Make a copy** into your own Google account. The booking form may not be copied with it; step 2 creates one if it is missing.
-2. Open the copy and press **Automation menu > Setup**. Approve the permissions Google asks for (table below). If you see "Google hasn't verified this app", choose **Advanced > Go to (unsafe)**: this appears because it is your own script in your own account.
+2. Open the copy and press **Automation menu > Setup**. Only one person should run it: if two accounts do, e-mails go out twice. Approve the permissions Google asks for (table below). If you see "Google hasn't verified this app", choose **Advanced > Go to (unsafe)**: this appears because it is your own script in your own account.
 3. Change the business name, manager e-mail and reply text in **Settings**. Applicants also see the form's title: change it in the form editor.
 4. Submit the form once with your own address from the form preview and check that the reply arrives.
 5. Delete the example rows in the ledger if you like.
@@ -164,7 +164,7 @@ Checked in a real account before delivery.
 
 | # | Check | How | Result |
 |---|---|---|---|
-| 1 | Unit tests | `npm test` (date math, reminder rules, IDs, e-mail checks: 7; form linking in setup: 7) | ✅ 14 passed |
+| 1 | Unit tests | `npm test` (date math, reminder rules, IDs, e-mail checks: 8; setup: 8; form intake: 4) | ✅ 20 passed |
 | 2 | Setup | Menu > Setup on an empty sheet, then twice more | ✅ 4 sheets, form, 2 triggers and the button created. Re-running adds no duplicate sheets or buttons and keeps exactly 2 triggers |
 | 3 | Form submit → ledger + reply | Submit the form | ✅ R-0001 in the ledger, reply received, 2.6 s |
 | 4 | Resend button | Select a row, press the button | ✅ Reply re-sent, "Reply sent" time updated |
